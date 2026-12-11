@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freezer-inventory-mcp-server"
+version = "1.0.0"
+description = "Local-first stdio MCP server for tracking frozen food."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Asdale Dynamics, LLC" }]
+dependencies = ["mcp>=2.3,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+freezer-inventory = "freezer_inventory_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["freezer_inventory_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
